@@ -217,6 +217,32 @@ The popup menu items are filtered to only those completing the currently-input v
 </sp-tab-panel>
 </sp-tabs>
 
+## Behaviors
+
+### Reading the selected option value
+
+The `value` property of `<sp-combobox>` always reflects the display text of the selected item (`itemText`).
+When you need the raw `value` attribute of the selected `<sp-menu-item>` — for example, to send a machine-readable identifier to a server — use the read-only `selectedItemValue` getter.
+
+```html-no-demo
+<sp-field-label for="color">Color</sp-field-label>
+<sp-combobox id="color" label="Color">
+  <sp-menu-item value="red">Red</sp-menu-item>
+  <sp-menu-item value="green">Green</sp-menu-item>
+  <sp-menu-item value="blue">Blue</sp-menu-item>
+</sp-combobox>
+
+<script>
+  const combobox = document.getElementById('color');
+  combobox.addEventListener('change', () => {
+    console.log(combobox.value);              // e.g. "Red" (display text)
+    console.log(combobox.selectedItemValue);  // e.g. "red" (option value attribute)
+  });
+</script>
+```
+
+When no item has been selected, `selectedItemValue` returns an empty string.
+
 ### Accessibility
 
 #### Provide a label

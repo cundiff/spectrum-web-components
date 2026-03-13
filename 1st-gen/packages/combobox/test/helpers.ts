@@ -29,6 +29,7 @@ export type TestableCombobox = HTMLElement & {
   open: boolean;
   optionEls: MenuItem[];
   options: ComboboxOption[];
+  selectedItemValue: string;
   shadowRoot: ShadowRoot;
   value: string;
   pending: boolean;

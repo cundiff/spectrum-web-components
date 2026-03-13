@@ -107,6 +107,17 @@ export class Combobox extends Textfield {
   private itemValue = '';
 
   /**
+   * The `value` of the currently selected menu item, as distinct from
+   * `value` which holds the display text (`itemText`). Returns an empty
+   * string when no item is selected.
+   *
+   * @readonly
+   */
+  public get selectedItemValue(): string {
+    return this.itemValue;
+  }
+
+  /**
    * An array of options to present in the Menu provided while typing into the input
    */
   @property({ type: Array })
