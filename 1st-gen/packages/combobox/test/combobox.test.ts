@@ -629,6 +629,30 @@ describe('Combobox', () => {
       expect(el.open).to.be.false;
       expect(el.activeDescendant).to.be.undefined;
     });
+    it('exposes selectedItemValue after item selection', async () => {
+      const el = await comboboxFixture();
+
+      await elementUpdated(el);
+
+      expect(el.selectedItemValue).to.equal('');
+
+      const opened = oneEvent(el, 'sp-opened');
+      el.focusElement.click();
+      await opened;
+
+      const item = el.shadowRoot.querySelector('[value="banana"]') as MenuItem;
+      await elementUpdated(item);
+
+      const closed = oneEvent(el, 'sp-closed');
+      await mouseClickOn(item);
+      await closed;
+      await elementUpdated(el);
+
+      // value holds the display text; selectedItemValue holds the raw option value
+      expect(el.value).to.equal(item.itemText);
+      expect(el.selectedItemValue).to.equal('banana');
+      expect(el.selectedItemValue).to.not.equal(el.value);
+    });
   });
   describe('responds to value changes', () => {
     it('applies a visible selection based on `itemText`', async () => {
